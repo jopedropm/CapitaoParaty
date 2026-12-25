@@ -1,6 +1,14 @@
 // Script para menu mobile
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
+const siteHeader = document.getElementById('site-header');
+
+const updateHeaderOnScroll = () => {
+    siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+};
+
+window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+updateHeaderOnScroll();
 
 mobileMenuButton.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');

@@ -8,6 +8,34 @@
             background-position: 70%;
         }
 
+        #site-header > div {
+            transition: padding 0.25s ease, min-height 0.25s ease;
+        }
+
+        #site-header.scrolled > div {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        #site-header.scrolled .site-logo {
+            font-size: 1.35rem;
+        }
+
+        #site-header.scrolled nav a {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .site-logo span {
+                display: none;
+            }
+
+            .site-logo img {
+                margin-right: 0;
+            }
+        }
+
         .card-hover {
             transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
         }
