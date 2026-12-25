@@ -2,6 +2,10 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        #site-header {
+            background-color: rgb(255 255 255 / 50%);
+        }
+
         .hero-bg {
             background-image: url("../images/background.webp");
             background-size: cover;
@@ -9,15 +13,15 @@
         }
 
         #site-header > div {
-            transition: padding 0.45s ease-in-out, min-height 0.45s ease-in-out;
+            transition: none;
         }
 
         #site-header .site-logo {
-            transition: font-size 0.45s ease-in-out;
+            transition: none;
         }
 
         #site-header nav a {
-            transition: padding 0.45s ease-in-out, color 0.2s ease, background-color 0.2s ease;
+            transition: none;
         }
 
         #site-header.scrolled > div {
@@ -35,6 +39,18 @@
         }
 
         @media (max-width: 768px) {
+            #site-header > div {
+                transition: padding 0.45s ease-in-out, min-height 0.45s ease-in-out;
+            }
+
+            #site-header .site-logo {
+                transition: font-size 0.45s ease-in-out;
+            }
+
+            #site-header nav a {
+                transition: padding 0.45s ease-in-out, color 0.2s ease, background-color 0.2s ease;
+            }
+
             .site-logo span {
                 display: none;
             }
