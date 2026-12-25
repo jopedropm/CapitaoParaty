@@ -4,10 +4,12 @@ const mobileMenu = document.getElementById('mobile-menu');
 const siteHeader = document.getElementById('site-header');
 
 const updateHeaderOnScroll = () => {
-    siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+    const isMobileHeader = window.matchMedia('(max-width: 768px)').matches;
+    siteHeader.classList.toggle('scrolled', isMobileHeader && window.scrollY > 24);
 };
 
 window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+window.addEventListener('resize', updateHeaderOnScroll);
 updateHeaderOnScroll();
 
 mobileMenuButton.addEventListener('click', () => {
