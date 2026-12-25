@@ -12,10 +12,16 @@
             transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
         }
 
-        .card-hover:hover,
-        .card-hover.is-in-view {
+        .card-hover:hover {
             transform: translateY(-10px);
             box-shadow: 0 20px 25px var(--tw-shadow-color, #00000060), 0 12px 17px var(--tw-shadow-color, #00000060);
+        }
+
+        @media (max-width: 768px) {
+            .card-hover.is-in-view {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px var(--tw-shadow-color, #00000060), 0 12px 17px var(--tw-shadow-color, #00000060);
+            }
         }
 
         @keyframes fade-in-down {
