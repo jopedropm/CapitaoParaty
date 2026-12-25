@@ -25,19 +25,39 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Script para os sliders dos roteiros e lanchas
 document.addEventListener('DOMContentLoaded', () => {
     // Ativa o efeito visual dos cards quando eles entram na tela em dispositivos touch.
-    const touchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const touchDevice = window.matchMedia('(max-width: 768px)').matches
+        || window.matchMedia('(hover: none)').matches
+        || navigator.maxTouchPoints > 0
+        || 'ontouchstart' in window;
 
-    if (touchDevice && 'IntersectionObserver' in window) {
-        const cardObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+    if (touchDevice) {
+        const cards = document.querySelectorAll('.card-hover');
+        const isCardVisible = (card) => {
+            const { top, bottom, height } = card.getBoundingClientRect();
+            const visibleHeight = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+            return visibleHeight / height >= 0.3;
+        };
+
+        if ('IntersectionObserver' in window) {
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -8% 0px'
             });
-        }, {
-            threshold: 0.35,
-            rootMargin: '0px 0px -8% 0px'
-        });
 
-        document.querySelectorAll('.card-hover').forEach((card) => cardObserver.observe(card));
+            cards.forEach((card) => cardObserver.observe(card));
+        } else {
+            const updateVisibleCards = () => {
+                cards.forEach((card) => card.classList.toggle('is-in-view', isCardVisible(card)));
+            };
+
+            window.addEventListener('scroll', updateVisibleCards, { passive: true });
+            window.addEventListener('resize', updateVisibleCards);
+            updateVisibleCards();
+        }
     }
 
     // Criar o modal de visualização de imagens em tela cheia
