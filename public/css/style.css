@@ -60,6 +60,15 @@
             }
         }
 
+        @media (min-width: 769px) {
+            #site-header,
+            #site-header *,
+            #site-header::before,
+            #site-header::after {
+                transition: none !important;
+            }
+        }
+
         .card-hover {
             transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
         }
