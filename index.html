@@ -166,23 +166,6 @@
 </head>
 
 <body class="bg-gray-50 text-gray-800">
-
-    <!-- TELA DE AVISO TEMPORÁRIO - Manutenção/Pausa (USANDO CSS INLINE PARA GARANTIR FUNCIONAMENTO) -->
-    <div style="min-height: 100vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; background: #3ba6c4; font-family: 'Poppins', sans-serif;">
-        <div style="text-align: center; max-width: 600px;">
-            <img src="./public/images/icons/logo-sem-escrita.svg" style="height: 96px; width: 96px; margin: 0 auto 0px auto; opacity: 0.95;" alt="Capitão Paraty">
-            <h2 style="font-size: 28px; font-weight: 700; color: #ffffff; margin-bottom: 24px; line-height: 1.4;">
-                Estamos pausados para atendimentos no momento, retornaremos em breve.
-            </h2>
-            <p style="font-size: 18px; color: #a5f3fc;">
-                Agradecemos a sua compreensão.
-            </p>
-        </div>
-    </div>
-
-    <!-- CONTEÚDO ORIGINAL DO SITE (OCULTO TEMPORARIAMENTE) -->
-    <div class="site-original-content" style="display: none;">
-
     <!-- Cabeçalho -->
     <header class="bg-white/60 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-lg">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
@@ -246,85 +229,9 @@
                     Aceitamos PET's em nossas lanchas!
                 </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10">
 
                     <!-- Card Lancha 1 (Com Slider) -->
-                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover h-full flex flex-col">
-                        <!-- Wrapper para o slider - Usando aspect-video para manter proporção 16:9 -->
-                        <div class="relative w-full aspect-video" data-slider>
-                            <!-- Slides -->
-                            <div class="slide absolute inset-0">
-                                <img src="./public/images/lanchas/sofia6.jpg"
-                                    alt="Lancha Capitã Sofia para passeio de lancha em Paraty - Capitão Paraty"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a segunda imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/sofia.jpg"
-                                    alt="Interior da Lancha Capitã Sofia - Passeio de lancha Paraty"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a terceira imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/sofiaBanheiro.jpg" alt="Lancha Capitão Sofia 3"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a terceira imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/sofiaProa.jpg" alt="Lancha Capitão Sofia 3"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a terceira imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/sofiaQuarto.jpg" alt="Lancha Capitão Sofia 3"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a terceira imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/sofiaQuarto2.jpg" alt="Lancha Capitão Sofia 3"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="slide hidden absolute inset-0">
-                                <!-- Adicione a terceira imagem para a Lancha Sofia aqui -->
-                                <img src="./public/images/lanchas/SofiaBancos.jpg" alt="Lancha Capitão Sofia 3"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <!-- Botões de navegação do slider -->
-                            <button
-                                class="prev-btn slider-btn absolute top-1/2 left-2 transform -translate-y-1/2 z-10">&#10094;</button>
-                            <button
-                                class="next-btn slider-btn absolute top-1/2 right-2 transform -translate-y-1/2 z-10">&#10095;</button>
-                        </div>
-                        <div class="p-6 flex flex-col justify-between flex-grow">
-                            <h3 class="text-2xl font-bold text-cyan-700 mb-2">Capitã Sofia</h3>
-                            <p class="text-gray-600 mb-4">Lancha cabinada ideal para passeios de lancha em Paraty com
-                                quarto e banheiro (fechado), solarium casal na proa, churrasqueira e ducha de água doce.
-                                Perfeita para explorar as ilhas de Paraty.</p>
-                            <div class="flex justify-center space-x-4 text-sm text-gray-700 mb-6">
-                                <span class="flex items-center">
-                                    <img src="./public/images/icons/pessoas.svg" class="h-5 w-5 mr-1"
-                                        alt="Ícone de pessoas">
-                                    Até 9 pessoas
-                                </span>
-                                <span class="flex items-center">
-                                    <img src="./public/images/icons/comprimento.svg" class="h-5 w-5 mr-1"
-                                        alt="Ícone de pessoas">
-                                    25.5 pés
-                                </span>
-                                <span class="flex items-center">
-                                    <img src="./public/images/icons/motor.svg" class="h-5 w-5 mr-1"
-                                        alt="Ícone de pessoas">
-                                    250 HP 4T
-                                </span>
-
-                            </div>
-                            <a href="https://api.whatsapp.com/send?phone=5524992121084&text=Ol%C3%A1%20Capit%C3%A3o%20Paraty!%20Estava%20visitando%20seu%20site%20e%20preciso%20de%20mais%20informa%C3%A7%C3%B5es!"
-                                onclick="gtag_report_conversion()"
-                                class="bg-gray-200 text-cyan-800 font-semibold px-6 py-3 rounded-full hover:bg-gray-300 transition">Reserve
-                                aqui</a>
-                        </div>
-                    </div>
-
                     <!-- Card Lancha 2 (Com Slider) -->
                     <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden card-hover h-full flex flex-col">
                         <!-- Wrapper para o slider - Usando aspect-video para manter proporção 16:9 -->
