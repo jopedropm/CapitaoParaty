@@ -2,10 +2,71 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        #site-header {
+            background-color: rgb(255 255 255 / 50%);
+        }
+
         .hero-bg {
             background-image: url("../images/background.webp");
             background-size: cover;
             background-position: 70%;
+        }
+
+        #site-header > div {
+            transition: none;
+        }
+
+        #site-header .site-logo {
+            transition: none;
+        }
+
+        #site-header nav a {
+            transition: none;
+        }
+
+        #site-header.scrolled > div {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        #site-header.scrolled .site-logo {
+            font-size: 1.35rem;
+        }
+
+        #site-header.scrolled nav a {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            #site-header > div {
+                transition: padding 0.45s ease-in-out, min-height 0.45s ease-in-out;
+            }
+
+            #site-header .site-logo {
+                transition: font-size 0.45s ease-in-out;
+            }
+
+            #site-header nav a {
+                transition: padding 0.45s ease-in-out, color 0.2s ease, background-color 0.2s ease;
+            }
+
+            .site-logo span {
+                display: none;
+            }
+
+            .site-logo img {
+                margin-right: 0;
+            }
+        }
+
+        @media (min-width: 769px) {
+            #site-header,
+            #site-header *,
+            #site-header::before,
+            #site-header::after {
+                transition: none !important;
+            }
         }
 
         .card-hover {
@@ -14,7 +75,23 @@
 
         .card-hover:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 25px (--tw-shadow-color, #00000060), 0 12px 17px (--tw-shadow-color, #00000060);
+            box-shadow: 0 20px 25px var(--tw-shadow-color, #00000060), 0 12px 17px var(--tw-shadow-color, #00000060);
+        }
+
+        @media (max-width: 768px) {
+            .card-hover.is-in-view {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px var(--tw-shadow-color, #00000060), 0 12px 17px var(--tw-shadow-color, #00000060);
+            }
+        }
+
+        @keyframes fade-in-down {
+            from { opacity: 0; transform: translateY(-1rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in-down {
+            animation: fade-in-down 0.7s ease-out both;
         }
 
         /* Estilos para os botões do slider */
