@@ -4,6 +4,9 @@ const mobileMenu = document.getElementById('mobile-menu');
 
 mobileMenuButton.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
 });
 
 // Script para rolagem suave
@@ -11,6 +14,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         mobileMenu.classList.add('hidden'); // Esconde o menu ao clicar em um link
+        mobileMenuButton.setAttribute('aria-expanded', 'false');
+        mobileMenuButton.setAttribute('aria-label', 'Abrir menu');
         document.querySelector(this.getAttribute('href')).scrollIntoView({
             behavior: 'smooth'
         });
@@ -23,19 +28,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
     const fullscreenModal = document.createElement('div');
     fullscreenModal.id = 'fullscreen-modal';
+    fullscreenModal.setAttribute('role', 'dialog');
+    fullscreenModal.setAttribute('aria-modal', 'true');
+    fullscreenModal.setAttribute('aria-label', 'Galeria de imagens');
     
     // Estrutura do modal
     fullscreenModal.innerHTML = `
         <div class="relative w-full h-full flex flex-col justify-center items-center p-4">
-            <button id="modal-close" class="absolute top-4 right-4 text-white text-3xl z-20">&times;</button>
+            <button id="modal-close" type="button" aria-label="Fechar galeria" class="absolute top-4 right-4 text-white text-3xl z-20">&times;</button>
             <div id="modal-counter" class="absolute top-4 left-4 text-white text-lg z-20">1/1</div>
             
             <div id="modal-content" class="relative w-full h-full flex items-center justify-center">
                 <!-- As imagens serão inseridas aqui dinamicamente -->
             </div>
             
-            <button id="modal-prev" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-12 h-12 rounded-full flex items-center justify-center z-20">&#10094;</button>
-            <button id="modal-next" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-12 h-12 rounded-full flex items-center justify-center z-20">&#10095;</button>
+            <button id="modal-prev" type="button" aria-label="Imagem anterior" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-12 h-12 rounded-full flex items-center justify-center z-20">&#10094;</button>
+            <button id="modal-next" type="button" aria-label="Próxima imagem" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-12 h-12 rounded-full flex items-center justify-center z-20">&#10095;</button>
         </div>
     `;
     
@@ -170,6 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentSlide = 0;
 
         if (!prevBtn || !nextBtn || slides.length === 0) return;
+
+        prevBtn.type = 'button';
+        nextBtn.type = 'button';
+        prevBtn.setAttribute('aria-label', 'Imagem anterior');
+        nextBtn.setAttribute('aria-label', 'Próxima imagem');
 
         function showSlide(index) {
             slides.forEach((slide, i) => {
