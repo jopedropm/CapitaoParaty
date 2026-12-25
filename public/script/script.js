@@ -24,6 +24,22 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Script para os sliders dos roteiros e lanchas
 document.addEventListener('DOMContentLoaded', () => {
+    // Ativa o efeito visual dos cards quando eles entram na tela em dispositivos touch.
+    const touchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    if (touchDevice && 'IntersectionObserver' in window) {
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+            });
+        }, {
+            threshold: 0.35,
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        document.querySelectorAll('.card-hover').forEach((card) => cardObserver.observe(card));
+    }
+
     // Criar o modal de visualização de imagens em tela cheia
     const body = document.body;
     const fullscreenModal = document.createElement('div');
