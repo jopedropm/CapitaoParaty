@@ -9,7 +9,15 @@
         }
 
         #site-header > div {
-            transition: padding 0.25s ease, min-height 0.25s ease;
+            transition: padding 0.45s ease-in-out, min-height 0.45s ease-in-out;
+        }
+
+        #site-header .site-logo {
+            transition: font-size 0.45s ease-in-out;
+        }
+
+        #site-header nav a {
+            transition: padding 0.45s ease-in-out, color 0.2s ease, background-color 0.2s ease;
         }
 
         #site-header.scrolled > div {
